@@ -1,0 +1,38 @@
+name = "worldcanvas"
+main = "worker/index.ts"
+compatibility_date = "2026-06-28"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[[durable_objects.bindings]]
+name = "CANVAS_ROOM"
+class_name = "CanvasRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CanvasRoom"]
+
+[[d1_databases]]
+binding = "WORLDCANVAS_DB"
+database_name = "worldcanvas"
+database_id = "replace-with-your-d1-database-id"
+
+[[r2_buckets]]
+binding = "WORLDCANVAS_BUCKET"
+bucket_name = "worldcanvas-assets"
+
+[[kv_namespaces]]
+binding = "WORLDCANVAS_KV"
+id = "replace-with-your-kv-namespace-id"
+
+[vars]
+PUBLIC_CANVAS_ROOM = "global"
+PUBLIC_TURNSTILE_SITE_KEY = ""
